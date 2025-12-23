@@ -1,0 +1,304 @@
+/* База: чтобы padding/бордер не раздували ширину */
+*,
+*::before,
+*::after {
+   box-sizing: border-box;
+}
+
+body {
+   background-color: #110f1f;
+   padding-top: 110px; /* место под fixed-шапку */
+   font-family: Arial, Helvetica, sans-serif;
+
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+
+   margin: 0;
+}
+
+/* Чтобы не было горизонтального скролла из-за случайных переполнений */
+html,
+body {
+   width: 100%;
+   overflow-x: hidden;
+}
+
+a {
+   text-decoration: none;
+}
+
+.shapka {
+   width: 100%;
+   height: 100px;
+
+   background-color: #242233;
+   border: 0.1px solid white;
+   border-radius: 10px;
+
+   position: fixed;
+   top: 0;
+   left: 0;
+   right: 0;
+
+   box-shadow: 0px 5px 20px 4px black;
+
+   display: flex;
+   align-items: center;
+   justify-content: center;
+
+   z-index: 1000;
+}
+
+.logo {
+   text-decoration: none;
+   color: blueviolet;
+   font-size: 50px;
+   text-shadow: 0px 5px 20px blueviolet;
+   border-radius: 50px;
+
+   transform: rotate(-2deg);
+   transition: transform 0.2s, text-shadow 0.3s, color 0.5s,
+      background-color 0.15s, border 2s, box-shadow 0.15s;
+}
+
+.logo:hover {
+   box-shadow: 0px 5px 200px 40px blueviolet;
+   text-shadow: 0px 0px 60px blueviolet;
+   transform: scale(1.03) rotate(2deg);
+   color: white;
+   background-color: rgba(138, 43, 226, 0.36);
+}
+
+.main {
+   width: min(90%, 1100px); /* адаптивно + ограничение по ширине */
+   min-height: 2000px; /* если хочешь оставить базовую высоту */
+   height: auto; /* НЕ фиксируем высоту */
+   background-color: #242233;
+   border-radius: 10px;
+
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+
+   padding: 10px 4%;
+}
+
+.aftor {
+   width: 100%;
+   max-width: 1000px;
+
+   background-color: #110f1f;
+   box-shadow: 0px 0px 50px 1px rgba(138, 43, 226, 0.36);
+   margin-top: 50px;
+   border-radius: 20px;
+   border: 1px solid rgba(138, 43, 226);
+   transition: background-color 0.2s;
+
+   display: flex;
+   flex-direction: column;
+
+   padding: 16px 16px; /* чтобы на мобиле не упиралось в края */
+}
+
+.aftor:hover {
+   background-color: #0c0a16;
+}
+
+.aftorlow {
+   width: 100%;
+   display: flex;
+   align-items: center;
+
+   gap: 20px; /* вместо margin-left на каждом блоке */
+   margin-top: 20px;
+}
+
+.taj1 {
+   display: flex;
+   align-items: center;
+
+   padding: 8px 12px;
+   border-radius: 20px;
+   transition: background-color 0.3s, box-shadow 0.3s;
+
+   /* ключ для адаптива во flex */
+   flex: 1 1 320px; /* может сжиматься/расширяться, базовая ширина */
+   min-width: 260px;
+}
+
+.taj1:hover {
+   background-color: rgba(138, 43, 226, 0.2);
+   box-shadow: 0px 5px 80px 4px blueviolet;
+}
+
+/* ВАЖНО: не ломаем все img на сайте */
+img {
+   max-width: 100%;
+   height: auto;
+}
+
+/* Аватар */
+.taj1 img {
+   width: 96px;
+   height: 96px;
+   border-radius: 50%;
+   box-shadow: 0px 0px 100px 1px blueviolet;
+   margin-right: 18px;
+
+   object-fit: cover;
+
+   transition: transform 0.3s;
+   flex: 0 0 auto;
+}
+
+.taj1:hover img {
+   transform: rotate(12deg) scale(0.95);
+}
+
+.name {
+   color: white;
+   font-size: 40px;
+}
+
+/* CONTACT */
+.contact {
+   border-radius: 20px;
+   padding: 10px;
+
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   gap: 8px;
+
+   transition: transform 0.3s, background-color 0.3s, box-shadow 0.3s;
+
+   flex: 0 1 240px; /* может сжиматься */
+   min-width: 200px;
+}
+
+.contact:hover {
+   box-shadow: 0px 0px 100px 1px blueviolet;
+   background-color: #8c5bb833;
+   transform: scale(1.03);
+}
+
+.soc {
+   color: white;
+   text-decoration: none;
+   border-radius: 10px;
+   padding: 8px 10px;
+
+   width: 100%;
+   text-align: center;
+
+   border: 1px solid white;
+   transition: box-shadow 0.5s;
+}
+
+.soc:hover {
+   box-shadow: 0px 0px 100px 1px blueviolet;
+}
+
+.one {
+   transition: background-color 0.3s, transform 0.5s;
+}
+
+.one:hover {
+   transform: scale(1.05);
+   background-color: #0e9ef183;
+}
+
+.two {
+   transition: background-color 0.3s, transform 0.5s;
+}
+
+.two:hover {
+   transform: scale(1.05);
+   background-color: #f1a90e83;
+}
+
+.thre {
+   transition: background-color 0.3s, transform 0.5s;
+}
+
+.thre:hover {
+   transform: scale(1.05);
+   background-color: #0c0c0c83;
+}
+
+/* VIDEO */
+.video {
+   flex: 0 1 260px;
+   min-width: 220px;
+
+   border-radius: 10px;
+   padding: 4px;
+
+   display: flex;
+   justify-content: center;
+
+   /* УБРАЛ красный фон, если нужен — верни */
+   /* background-color: red; */
+}
+
+video {
+   width: 100%;
+   height: auto;
+   border-radius: 10px;
+}
+
+/* AUDIO */
+.aud {
+   box-shadow: 0px 0px 100px 1px blueviolet;
+
+   width: 100%;
+   border-radius: 30px;
+
+   margin-top: 20px;
+   margin-bottom: 10px;
+}
+
+audio {
+   width: 100%;
+}
+
+/* ======== МОБИЛКА ======== */
+@media (max-width: 650px) {
+   body {
+      padding-top: 105px;
+   }
+
+   .logo {
+      font-size: 36px;
+   }
+
+   .main {
+      width: 95%;
+      min-height: auto;
+   }
+
+   .aftorlow {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 14px;
+   }
+
+   .taj1 {
+      min-width: 100%;
+   }
+
+   .contact,
+   .video {
+      min-width: 100%;
+   }
+
+   .taj1 img {
+      width: 84px;
+      height: 84px;
+   }
+
+   .name {
+      font-size: 30px;
+   }
+}
